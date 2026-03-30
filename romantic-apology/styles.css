@@ -1,0 +1,198 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+body::before,
+body::after {
+    content: '💕';
+    position: absolute;
+    font-size: 2rem;
+    pointer-events: none;
+    animation: float-hearts 20s linear infinite;
+    opacity: 0.6;
+    z-index: -1;
+}
+
+body::before {
+    top: 20%;
+    left: 10%;
+    animation-duration: 25s;
+    font-size: 3rem;
+}
+
+body::after {
+    top: 60%;
+    right: 15%;
+    animation-duration: 30s;
+    font-size: 2.5rem;
+}
+
+@keyframes float-hearts {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        opacity: 0.6;
+    }
+    33% {
+        transform: translate(30px, -30px) rotate(120deg) scale(1.1);
+        opacity: 0.8;
+    }
+    66% {
+        transform: translate(-20px, 40px) rotate(240deg) scale(0.9);
+        opacity: 0.4;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+    }
+}
+
+.heart-float {
+  position: absolute;
+  font-size: 2rem;
+  pointer-events: none;
+  z-index: -1;
+  animation: float-hearts 20s linear infinite;
+  opacity: 0.7;
+}
+
+.heart-float:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; font-size: 2.5rem; }
+.heart-float:nth-child(2) { top: 30%; right: 10%; animation-delay: 5s; font-size: 2rem; }
+.heart-float:nth-child(3) { top: 50%; left: 20%; animation-delay: 10s; font-size: 1.8rem; }
+.heart-float:nth-child(4) { top: 70%; right: 5%; animation-delay: 15s; font-size: 2.2rem; }
+
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px 30px;
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    transform: translateY(20px);
+    opacity: 0;
+    animation: fadeInUp 1s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: #ff6b9d;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+h1::after {
+    content: '💖';
+    font-size: 1.2rem;
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.quote {
+    font-size: 1.3rem;
+    font-style: italic;
+    color: #666;
+    margin: 30px 0;
+    line-height: 1.6;
+}
+
+.message {
+    font-size: 1.2rem;
+    color: #444;
+    margin: 30px 0;
+    line-height: 1.6;
+}
+
+.final-message {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2rem;
+    color: #ff4757;
+    margin: 40px 0;
+    line-height: 1.4;
+}
+
+.nav-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #ff6b9d, #ff8e8e);
+    color: white;
+    padding: 15px 40px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(255, 107, 157, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+}
+
+.nav-btn:hover::before {
+    left: 100%;
+}
+
+.nav-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(255, 107, 157, 0.4);
+}
+
+.hearts {
+    position: absolute;
+    top: 20%;
+    right: 10%;
+    font-size: 2rem;
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 30px 20px;
+        margin: 20px;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .quote, .message, .final-message {
+        font-size: 1.1rem;
+    }
+}
